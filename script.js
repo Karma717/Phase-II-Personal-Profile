@@ -44,7 +44,7 @@ ScrollReveal({
 });
 
 ScrollReveal().reveal('.home-content, .heading', { origin: 'top' });
-ScrollReveal().reveal('.home-img, .services-container, .portfolio-box, .contact form', { origin: 'bottom' });
+ScrollReveal().reveal('.home-img, .services-container, .portfolio-box, .contact form ', { origin: 'bottom' });
 ScrollReveal().reveal('.home-content h1, .about-img', { origin: 'left' });
 ScrollReveal().reveal('.home-content p, .about-content', { origin: 'right' });
 
@@ -56,3 +56,24 @@ const typed = new Typed('.multiple-text',{
     backDelay: 100,
     loop: true
 });
+
+let themeToggle = document.querySelector('#theme-toggle');
+let icon = themeToggle.querySelector('i');
+
+// Load saved mode
+if (localStorage.getItem("theme") === "light") {
+    document.body.classList.add("light-mode");
+    icon.classList.replace('bx-moon', 'bx-sun');
+}
+
+themeToggle.onclick = () => {
+    document.body.classList.toggle("light-mode");
+
+    if (document.body.classList.contains("light-mode")) {
+        icon.classList.replace('bx-moon', 'bx-sun');
+        localStorage.setItem("theme", "light");
+    } else {
+        icon.classList.replace('bx-sun', 'bx-moon');
+        localStorage.setItem("theme", "dark");
+    }
+};
